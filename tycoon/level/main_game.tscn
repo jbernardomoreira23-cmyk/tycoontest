@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3tedktdew7g1"]
+
+[ext_resource type="Script" uid="uid://bo42dn2yss72d" path="res://level/main_game.gd" id="1_buyfu"]
+[ext_resource type="Texture2D" uid="uid://cbdjtkb01fggg" path="res://New Piskel-1.png.png" id="1_rdybv"]
+[ext_resource type="Texture2D" uid="uid://7lf4sqvka4ny" path="res://Tree.png" id="2_d5u3y"]
+[ext_resource type="Script" uid="uid://bmqq4nfxp3oag" path="res://level/banana_spawner.gd" id="4_6jrtk"]
+
+[node name="main_game" type="Node2D"]
+script = ExtResource("1_buyfu")
+
+[node name="background" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(573, 332)
+scale = Vector2(0.76397365, 0.84111977)
+texture = ExtResource("1_rdybv")
+region_enabled = true
+region_rect = Rect2(-280, -400, 1513, 784)
+metadata/_edit_lock_ = true
+
+[node name="Tree" type="Sprite2D" parent="."]
+position = Vector2(395, 193)
+scale = Vector2(0.04589843, 0.04589843)
+texture = ExtResource("2_d5u3y")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_right = 200.0
+offset_bottom = 40.0
+text = "Bananas: "
+autowrap_mode = 2
+
+[node name="BananaSpawner" type="Node2D" parent="RichTextLabel"]
+script = ExtResource("4_6jrtk")
